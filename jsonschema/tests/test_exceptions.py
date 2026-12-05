@@ -1113,3 +1113,9 @@ class TestJsonPathRendering(TestCase):
 
     def test_open_bracket(self):
         self.validate_json_path_rendering("[", "$['[']")
+
+    def test_trailing_newline(self):
+        # `$` also matches right before a final newline, so a name which
+        # merely *looks* like an identifier must not be rendered with dot
+        # notation, as JSONPath parsers would then select a different property
+        self.validate_json_path_rendering("x\n", "$['x\n']")
